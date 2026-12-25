@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="sunset">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generator" content="IsleForge">
+  <meta name="description" content="用六座島嶼，帶你探索靜宜大學行銷系的四年學習旅程。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='24'%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <title>成功畢業島｜靜宜大學行銷系四年學習地圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D 畫布與浮動標籤層 -->
+  <div id="scene-wrap" class="scene-wrap" aria-label="成功畢業島 3D 群島場景">
+    <div id="canvas-host" class="canvas-host"></div>
+    <div id="island-labels" class="label-layer" aria-label="島嶼標籤"></div>
+    <div id="building-labels" class="label-layer" aria-label="建築小屋標籤"></div>
+
+    <!-- 居民／動物對話泡泡 -->
+    <div id="speech-bubble" class="speech-bubble" role="dialog" aria-live="polite" hidden>
+      <div class="bubble-head">
+        <div>
+          <strong id="bubble-name"></strong>
+          <div id="bubble-sub" class="bubble-sub"></div>
+        </div>
+        <button type="button" id="bubble-close" class="icon-btn-sm" aria-label="關閉對話泡泡">✕</button>
+      </div>
+      <p id="bubble-text" class="bubble-text"></p>
+      <div class="bubble-actions">
+        <button type="button" id="bubble-next" class="pill-btn-sm">💬 換一句問候</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 上方標題與核心操作列 -->
+  <header class="top-bar">
+    <div class="brand-card">
+      <div class="mascot-badge" aria-hidden="true">
+        <!-- 原創 SVG Q 版小明教授頭像 -->
+        <svg viewBox="0 0 64 64" width="44" height="44">
+          <circle cx="32" cy="32" r="30" fill="#2c52c3" opacity="0.14"/>
+          <path d="M16 58 C18 44 46 44 48 58 Z" fill="#7a4e32"/>
+          <path d="M27 46 L32 54 L37 46 Z" fill="#faf7f2"/>
+          <polygon points="27,48 32,51 27,54" fill="#c84343"/>
+          <polygon points="37,48 32,51 37,54" fill="#c84343"/>
+          <circle cx="32" cy="51" r="2.2" fill="#e55a5a"/>
+          <circle cx="17" cy="27" r="6" fill="#dce1e8"/>
+          <circle cx="47" cy="27" r="6" fill="#dce1e8"/>
+          <circle cx="32" cy="28" r="15" fill="#f6cfb2"/>
+          <path d="M17 24 C19 12 45 12 47 24 C42 18 22 18 17 24 Z" fill="#dce1e8"/>
+          <rect x="20" y="23" width="10" height="7" rx="2" fill="#dff2ff" fill-opacity="0.5" stroke="#2a2f3d" stroke-width="2"/>
+          <rect x="34" y="23" width="10" height="7" rx="2" fill="#dff2ff" fill-opacity="0.5" stroke="#2a2f3d" stroke-width="2"/>
+          <line x1="30" y1="26.5" x2="34" y2="26.5" stroke="#2a2f3d" stroke-width="2"/>
+          <circle cx="25" cy="26.5" r="1.8" fill="#222633"/>
+          <circle cx="39" cy="26.5" r="1.8" fill="#222633"/>
+          <path d="M24 35 Q28 32 32 34.5 Q36 32 40 35 Q36 37.5 32 36 Q28 37.5 24 35 Z" fill="#dce1e8"/>
+          <circle cx="22" cy="32" r="2.5" fill="#f29f9b" opacity="0.65"/>
+          <circle cx="42" cy="32" r="2.5" fill="#f29f9b" opacity="0.65"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1 id="site-title">成功畢業島</h1>
+        <p id="site-tagline">用六座島嶼，帶你探索靜宜大學行銷系的四年學習旅程。</p>
+      </div>
+    </div>
+
+    <nav class="top-actions" aria-label="主要操作工具列">
+      <button type="button" id="btn-list" class="action-btn primary-btn" aria-expanded="false">
+        <span aria-hidden="true">🗺️</span><span>地點清單</span>
+      </button>
+      <button type="button" id="btn-overview" class="action-btn">
+        <span aria-hidden="true">🔭</span><span>回到全景</span>
+      </button>
+      <button type="button" id="btn-walk" class="action-btn" aria-pressed="false">
+        <span aria-hidden="true">🚶</span><span>地面漫遊</span>
+      </button>
+      <button type="button" id="btn-settings" class="action-btn" aria-expanded="false" aria-label="環境與主題設定">
+        <span aria-hidden="true">🎨</span><span>時段與主題</span>
+      </button>
+      <button type="button" id="btn-help" class="action-btn icon-only-sm" aria-label="操作說明與導覽">
+        <span aria-hidden="true">?</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- 左下角時間、進度與小明教授導覽列 -->
+  <aside class="hud-corner" aria-label="時段與探索狀態">
+    <div class="clock-chip" id="clock-display" aria-live="off">☀️ 白天 11:00</div>
+    <div class="progress-chip" id="progress-display">已探索 0 / 22 棟</div>
+    <button type="button" id="btn-replay-intro" class="mini-chip-btn" title="重播上帝視角開場運鏡">🎬 重播開場</button>
+  </aside>
+
+  <!-- 環境設定彈出卡（三組底色＋自動、日夜時段、畫質、減少動態） -->
+  <section id="settings-popover" class="settings-popover" role="dialog" aria-label="時段、主題與效能設定" hidden>
+    <div class="popover-head">
+      <h2>畫面與環境設定</h2>
+      <button type="button" id="settings-close" class="icon-btn-sm" aria-label="關閉設定">✕</button>
+    </div>
+
+    <div class="setting-group">
+      <span class="setting-label">底色主題（預設隨日出日落自動切換）</span>
+      <div class="chip-row" role="group" aria-label="底色主題選擇">
+        <button type="button" class="theme-btn active" data-theme-choice="auto">🌅 自動</button>
+        <button type="button" class="theme-btn" data-theme-choice="sunset"><i class="swatch" style="background:#fbefe3"></i>夕陽</button>
+        <button type="button" class="theme-btn" data-theme-choice="sand"><i class="swatch" style="background:#f6ead2"></i>沙灘</button>
+        <button type="button" class="theme-btn" data-theme-choice="dusk"><i class="swatch" style="background:#2b1e1a"></i>暮色</button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <span class="setting-label">晝夜光線與時間流動</span>
+      <div class="chip-row" role="group" aria-label="晝夜切換">
+        <button type="button" class="time-btn" data-time="day">☀️ 白天</button>
+        <button type="button" class="time-btn" data-time="dusk">🌇 黃昏</button>
+        <button type="button" class="time-btn" data-time="night">🌙 夜晚</button>
+        <button type="button" class="time-btn active" data-time="auto">⏱ 自動流動</button>
+        <button type="button" class="time-btn" data-time="realtime">🕒 即時時間</button>
+      </div>
+    </div>
+
+    <div class="setting-group setting-toggles">
+      <label class="toggle-row">
+        <input type="checkbox" id="toggle-reduced-motion">
+        <span>減少動態（暫停飄雪、居民與鏡頭動畫）</span>
+      </label>
+      <label class="toggle-row">
+        <input type="checkbox" id="toggle-low-quality">
+        <span>低畫質省電模式（關閉陰影、減少動物與居民）</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- 地面漫遊提示與操作控制（含手機方向鍵） -->
+  <div id="walk-hud" class="walk-hud" hidden>
+    <div id="walk-tip" class="walk-tip">
+      🚶 地面漫遊中：WASD／方向鍵移動，拖曳環顧，或點地面讓小明走過去（按 Esc 回鳥瞰）
+    </div>
+    <div class="walk-controls-top">
+      <button type="button" id="btn-walk-view" class="action-btn">👁️ 切換第一人稱</button>
+      <button type="button" id="btn-walk-exit" class="action-btn primary-btn">✕ 回到鳥瞰</button>
+    </div>
+    <div class="dpad" aria-label="地面漫遊方向鍵">
+      <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="前進">▲</button>
+      <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="左轉">◀</button>
+      <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="後退">▼</button>
+      <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="右轉">▶</button>
+    </div>
+  </div>
+
+  <!-- 地點清單與搜尋側欄（兼無 WebGL 時的平等閱讀入口） -->
+  <aside id="list-drawer" class="drawer drawer-left" role="dialog" aria-label="地點清單與搜尋" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2>🗺️ 群島地點清單</h2>
+        <p class="drawer-sub">點任一棟建築，小明教授會立刻傳送到門口旁！</p>
+      </div>
+      <button type="button" id="list-close" class="icon-btn" aria-label="關閉地點清單">✕</button>
+    </div>
+
+    <div class="search-box">
+      <label for="search-input" class="sr-only">搜尋島嶼、建築或課程名稱</label>
+      <input type="search" id="search-input" placeholder="搜尋課名、向度、認證項次（例如：統計、新制、寰宇）…">
+      <button type="button" id="btn-clear-progress" class="text-btn" title="清除所有已讀紀錄">清除已讀</button>
+    </div>
+
+    <div id="list-content" class="drawer-body"></div>
+  </aside>
+
+  <!-- 島嶼／建築詳細內容面板（桌機側欄、手機底部抽屜） -->
+  <aside id="content-drawer" class="drawer drawer-right" role="dialog" aria-label="島嶼與課程詳細內容" hidden>
+    <div class="drawer-head">
+      <div>
+        <span id="panel-badge" class="panel-badge"></span>
+        <h2 id="panel-title"></h2>
+      </div>
+      <button type="button" id="panel-close" class="icon-btn" aria-label="關閉內容面板">✕</button>
+    </div>
+    <div id="panel-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- 歡迎與操作說明視窗（含小明教授導覽對話） -->
+  <div id="help-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="help-title">👨‍🏫 小明教授的登島導覽</h2>
+        <button type="button" id="help-close" class="icon-btn" aria-label="關閉說明">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="mascot-welcome" class="mascot-quote"></p>
+        <ul class="help-list">
+          <li><strong>旋轉與縮放</strong>：拖曳畫面旋轉視角，滾輪或雙指縮放；按「🔭 回到全景」復原。</li>
+          <li><strong>點擊建築／清單自動傳送</strong>：點選 3D 島上的任一棟小屋或「🗺️ 地點清單」，小明教授會自動傳送到該棟房子門口旁，並打開詳細課程內容。</li>
+          <li><strong>專業島分年級與上下學期</strong>：01～03 專業島依大一～大四分棟，點進去可切換「上學期／下學期」。</li>
+          <li><strong>地面漫遊</strong>：按「🚶 地面漫遊」後可用 WASD／方向鍵、點地面或手機方向鍵在島上與木橋散步，並可切換第一／第三人稱視角。</li>
+          <li><strong>生活感互動</strong>：點擊島上居民與 🦋蝴蝶、🦭海豹、🐱貓咪、🐶小狗都會跟你打招呼！</li>
+          <li><strong>鍵盤快捷鍵</strong>：按 <code>Esc</code> 可關閉任何面板、對話泡泡或結束漫遊。</li>
+        </ul>
+        <p class="modal-credit">製作：靜宜大學行銷系四年級｜靜宜大學行銷與數位經營管理學系四年學習指南</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="help-start" class="action-btn primary-btn">開始探索成功畢業島</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 課程架構圖放大檢視燈箱 -->
+  <div id="lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="課程架構圖放大檢視" hidden>
+    <div class="lightbox-inner">
+      <button type="button" id="lightbox-close" class="icon-btn lightbox-close" aria-label="關閉放大圖片">✕</button>
+      <img id="lightbox-img" src="" alt="靜宜大學行銷與數位經營管理學系課程架構圖">
+    </div>
+  </div>
+
+  <!-- WebGL 無法啟動時的完整文字降級版 -->
+  <main id="fallback-view" class="fallback-view" hidden>
+    <div class="fallback-inner">
+      <div class="fallback-banner">
+        <h2>❄️ 成功畢業島（文字導覽版）</h2>
+        <p>目前瀏覽器未啟用 3D WebGL，已自動切換為完整文字清單版，所有六座島嶼、課程與居民問候皆可完整閱讀。</p>
+      </div>
+      <div id="fallback-content"></div>
+    </div>
+  </main>
+
+  <!-- 頁尾資訊（極簡不遮畫面） -->
+  <footer class="site-footer" aria-label="網站資訊">
+    <span>成功畢業島｜靜宜大學行銷系四年級</span>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
