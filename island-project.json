@@ -1,0 +1,337 @@
+{
+  "generator": {
+    "name": "造島工坊 IsleForge",
+    "version": 1,
+    "createdAt": "2026-12-25"
+  },
+  "site": {
+    "title": "成功畢業島",
+    "slug": "tw-pu-ai",
+    "tagline": "用六座島嶼，帶你探索靜宜大學行銷系的四年學習旅程。",
+    "author": "靜宜大學行銷系四年級",
+    "audience": "大專學生",
+    "language": "zh-TW",
+    "mascot": {
+      "name": "小明",
+      "description": "一位老教授，戴著方框眼鏡，留有整齊的八字鬍，身穿棕色西裝外套、白襯衫與領結，手持一本課程指南。採用可愛的 3D Q 版卡通風格。"
+    }
+  },
+  "islandType": {
+    "id": "course",
+    "name": "課程群島",
+    "description": "一課一座島：讀教材、填學習單、做隨堂測驗，中央島是總複習。"
+  },
+  "centerIsland": {
+    "name": "靜宜行銷系總覽",
+    "role": "總複習島",
+    "description": "總複習島：從各課題庫輪流抽題做跨課測驗，並顯示全部課程的學習進度。"
+  },
+  "extraLabel": "學習目標",
+  "islands": [
+    {
+      "order": 1,
+      "id": "island-01",
+      "name": "智慧行銷",
+      "group": "",
+      "intro": "大一到大四智慧行銷相關必修課",
+      "points": [],
+      "extra": "",
+      "link": "",
+      "material": "materials/01_智慧行銷/大三-上學期-資訊管理.docx",
+      "materials": [
+        "materials/01_智慧行銷/大三-上學期-資訊管理.docx",
+        "materials/01_智慧行銷/大三-下學期-企業倫理.docx",
+        "materials/01_智慧行銷/大二-上學期-行銷管理.docx",
+        "materials/01_智慧行銷/大四-上學期-策略管理.docx"
+      ]
+    },
+    {
+      "order": 2,
+      "id": "island-02",
+      "name": "數位經營分析",
+      "group": "",
+      "intro": "大一到大四數位經營分析與財務相關必修課",
+      "points": [],
+      "extra": "",
+      "link": "",
+      "material": "materials/02_數位經營分析/大一-上學期-初級會計學(一).docx",
+      "materials": [
+        "materials/02_數位經營分析/大一-上學期-初級會計學(一).docx",
+        "materials/02_數位經營分析/大一-下學期-初級會計學(二).docx",
+        "materials/02_數位經營分析/大三-上學期-財務管理.docx",
+        "materials/02_數位經營分析/大二-上學期-統計學(一).docx",
+        "materials/02_數位經營分析/大二-下學期-管理科學.docx",
+        "materials/02_數位經營分析/大二-下學期-統計學(二).docx"
+      ]
+    },
+    {
+      "order": 3,
+      "id": "island-03",
+      "name": "人資與科技創新管理",
+      "group": "",
+      "intro": "大一到大四人力資源與科技創新管理相關必修課",
+      "points": [],
+      "extra": "",
+      "link": "",
+      "material": "materials/03_人資與科技創新管理/大三-上學期-人力資源管理.docx",
+      "materials": [
+        "materials/03_人資與科技創新管理/大三-上學期-人力資源管理.docx",
+        "materials/03_人資與科技創新管理/大三-下學期-作業管理.docx",
+        "materials/03_人資與科技創新管理/大二-上學期-研發與科技管理.docx",
+        "materials/03_人資與科技創新管理/大二-下學期-組織行為.docx"
+      ]
+    },
+    {
+      "order": 4,
+      "id": "island-04",
+      "name": "通識課程",
+      "group": "",
+      "intro": "靜宜通識課程的分類種類，以及新舊制度的差別比較",
+      "points": [],
+      "extra": "",
+      "link": "",
+      "material": "materials/04_通識課程/新-通識課程-通識必修.docx",
+      "materials": [
+        "materials/04_通識課程/新-通識課程-通識必修.docx",
+        "materials/04_通識課程/新-通識課程-通識涵養.docx",
+        "materials/04_通識課程/新-通識課程.docx",
+        "materials/04_通識課程/舊-通識課程 -宗教與思維.docx",
+        "materials/04_通識課程/舊-通識課程 -永續與在地.docx",
+        "materials/04_通識課程/舊-通識課程 -科技與服務.docx",
+        "materials/04_通識課程/舊-通識課程 -跨域與設計.docx",
+        "materials/04_通識課程/舊-通識課程.docx"
+      ]
+    },
+    {
+      "order": 5,
+      "id": "island-05",
+      "name": "人文素養",
+      "group": "",
+      "intro": "靜宜人文素養要達成什麼目標，以及具體要怎麼修課／完成條件才能順利畢業",
+      "points": [],
+      "extra": "",
+      "link": "",
+      "material": "materials/05_人文素養/人文素養必修-健康存摺ABC.docx",
+      "materials": [
+        "materials/05_人文素養/人文素養必修-健康存摺ABC.docx",
+        "materials/05_人文素養/人文素養必修-圖書館與我.docx",
+        "materials/05_人文素養/人文素養必修-寰宇學習.docx",
+        "materials/05_人文素養/人文素養必修-心靈教育.docx",
+        "materials/05_人文素養/人文素養必修-成為學習的主人.docx",
+        "materials/05_人文素養/人文素養必修-新聞講看嘜.docx",
+        "materials/05_人文素養/人文素養必修-藝術展覽.docx",
+        "materials/05_人文素養/人文素養必修-藝術表演.docx",
+        "materials/05_人文素養/靜宜大學人文素養.docx"
+      ]
+    }
+  ],
+  "theme": {
+    "style": "溫暖手繪插畫",
+    "font": "黑體",
+    "primary": "#2c52c3",
+    "accent": "#e9ec3c",
+    "backgrounds": [
+      {
+        "name": "夕陽",
+        "background": "#fbefe3",
+        "default": true
+      },
+      {
+        "name": "沙灘",
+        "background": "#f6ead2",
+        "default": false
+      },
+      {
+        "name": "暮色",
+        "background": "#2b1e1a",
+        "default": false
+      }
+    ],
+    "autoByTime": {
+      "enabled": true,
+      "day": "夕陽",
+      "dusk": "沙灘",
+      "night": "暮色",
+      "spec": "references/theme.md"
+    }
+  },
+  "features": [
+    {
+      "id": "search",
+      "name": "搜尋",
+      "description": "用關鍵字找島嶼與內容"
+    },
+    {
+      "id": "list",
+      "name": "地點清單",
+      "description": "不用 3D 也能讀完所有內容"
+    },
+    {
+      "id": "dayNight",
+      "name": "晝夜切換",
+      "description": "白天、黃昏、夜晚光線"
+    },
+    {
+      "id": "reducedMotion",
+      "name": "減少動態",
+      "description": "暫停動畫，保護容易暈眩的人"
+    },
+    {
+      "id": "walkMode",
+      "name": "地面漫遊",
+      "description": "切到第一人稱走在島上與橋上，WASD／方向鍵或畫面方向鍵移動，拖曳環顧"
+    },
+    {
+      "id": "people",
+      "name": "小人物散步",
+      "description": "島上有小人物沿著道路走動，增加生活感"
+    },
+    {
+      "id": "skyLife",
+      "name": "天空與海的動態",
+      "description": "雲朵飄移、鳥群飛過、帆船繞島、海浪起伏"
+    },
+    {
+      "id": "nightLights",
+      "name": "夜晚燈光",
+      "description": "天黑後路燈、窗戶、市集燈亮起，還有螢火蟲"
+    },
+    {
+      "id": "heroWalk",
+      "name": "3D 角色走路",
+      "description": "主角在島上走：方向鍵／WASD、點地面走過去、手機搖桿，按「前往挑戰」自動走到關卡"
+    }
+  ],
+  "rpgMode": {
+    "enabled": false
+  },
+  "livingWorld": {
+    "enabled": true,
+    "spec": "references/living-world.md",
+    "residentsPerIsland": 2,
+    "trade": true,
+    "dayNight": [
+      "day",
+      "dusk",
+      "night",
+      "auto",
+      "realtime"
+    ],
+    "sky": [
+      "clouds",
+      "birds",
+      "boats"
+    ],
+    "nightLights": true
+  },
+  "look": {
+    "spec": "references/look-and-feel.md",
+    "shape": {
+      "id": "snow",
+      "name": "冰雪群島"
+    },
+    "detail": {
+      "level": 3,
+      "name": "精緻",
+      "requirement": "在標準之上：每島再加石板小路、圍籬或花圃、2 個以上小道具（長椅、木箱、告示牌、水井…）；邊緣加草叢與小石頭；材質分 3 層以上色階"
+    },
+    "animals": [
+      {
+        "id": "butterfly",
+        "icon": "🦋",
+        "name": "蝴蝶",
+        "where": "air"
+      },
+      {
+        "id": "seal",
+        "icon": "🦭",
+        "name": "海豹",
+        "where": "shore"
+      },
+      {
+        "id": "cat",
+        "icon": "🐱",
+        "name": "貓咪",
+        "where": "land"
+      },
+      {
+        "id": "dog",
+        "icon": "🐶",
+        "name": "小狗",
+        "where": "land"
+      }
+    ],
+    "extras": [
+      {
+        "id": "flowers",
+        "name": "花田"
+      },
+      {
+        "id": "windmill",
+        "name": "風車"
+      },
+      {
+        "id": "sakura",
+        "name": "櫻花樹"
+      }
+    ],
+    "cinema": {
+      "id": "topdown",
+      "name": "上帝視角",
+      "requirement": "開場 3～4 秒：鏡頭從正上方（俯角約 85 度）高處開始，一邊旋轉半圈一邊降低俯角到預設視角；點島時先拉高到俯視再落到島的正面"
+    }
+  },
+  "guestbook": {
+    "enabled": false
+  },
+  "visitCounter": {
+    "enabled": false
+  },
+  "questAdventure": {
+    "enabled": true,
+    "spec": "references/quest-adventure.md",
+    "code": "quest/",
+    "bank": "quest/bank.js",
+    "features": [
+      "heroWalk"
+    ],
+    "scoring": {
+      "task": 20,
+      "quiz": 80,
+      "taskPenaltyPerMiss": 5,
+      "wrongOrTimeoutCut": 0.25,
+      "stars": [
+        90,
+        75,
+        60
+      ],
+      "pass": 60
+    }
+  },
+  "quality": {
+    "styleBoard": "references/style-board.md",
+    "playtest": "references/playtest.md",
+    "playtestTool": "tools/playtest.mjs"
+  },
+  "exploreLive": {
+    "enabled": true,
+    "spec": "references/explore-and-live.md",
+    "features": [
+      "walkMode"
+    ],
+    "liveData": []
+  },
+  "release": {
+    "version": 1,
+    "basedOn": null,
+    "updatedAt": "2026-12-25",
+    "history": [
+      {
+        "version": 1,
+        "date": "2026-12-25",
+        "summary": "第一版"
+      }
+    ]
+  },
+  "publishMaterials": false
+}
